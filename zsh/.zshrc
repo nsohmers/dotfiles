@@ -118,3 +118,11 @@ export PATH="$HOME/bin:$PATH"
 [ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
 
 [ -d "$HOME/.pixi/bin" ] && export PATH="$HOME/.pixi/bin:$PATH"
+export PYENV_ROOT=$HOME/.pyenv
+export PATH=$PYENV_ROOT/bin:$PATH
+eval "$(pyenv init --path)"
+eval "$(pyenv init -)"
+export PATH=/opt/gcc-arm-none-eabi-10-2020-q4-major/bin:$PATH
+export PATH=/Users/nsohmers/binaries/ardupilot/Tools/autotest:$PATH
+source /Users/nsohmers/binaries/ardupilot/Tools/completion/completion.zsh
+export PATH=/opt/homebrew/opt/ccache/libexec:$PATH
