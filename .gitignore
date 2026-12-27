@@ -1,0 +1,8 @@
+# When stow folds ~/.config and ~/.local into single symlinks, everything apps
+# write there lands in this repo. Track only what's deliberately ours.
+/nvim/.config/*
+!/nvim/.config/nvim/
+/tmux/.local/*
+!/tmux/.local/bin/
+/tmux/.local/bin/*
+!/tmux/.local/bin/tmux-sessionizer

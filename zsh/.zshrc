@@ -62,10 +62,12 @@ export VISUAL="$EDITOR"
 
 alias vim="nvim"
 
-alias ls="eza --classify always --sort ext --group-directories-first"
-alias ll="eza --classify always --sort ext --long --all --group-directories-first"
-alias lsa="eza --classify always --sort ext --all --group-directories-first"
-alias lst="eza --classify always --sort ext --all --tree --level=2"
+if command -v eza >/dev/null; then
+  alias ls="eza --classify always --sort ext --group-directories-first"
+  alias ll="eza --classify always --sort ext --long --all --group-directories-first"
+  alias lsa="eza --classify always --sort ext --all --group-directories-first"
+  alias lst="eza --classify always --sort ext --all --tree --level=2"
+fi
 
 inv() {
   local -a files
@@ -118,21 +120,27 @@ export PATH="$HOME/bin:$PATH"
 [ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
 
 [ -d "$HOME/.pixi/bin" ] && export PATH="$HOME/.pixi/bin:$PATH"
-export PYENV_ROOT=$HOME/.pyenv
-export PATH=$PYENV_ROOT/bin:$PATH
-eval "$(pyenv init --path)"
-eval "$(pyenv init -)"
-export PATH=/opt/gcc-arm-none-eabi-10-2020-q4-major/bin:$PATH
-export PATH=/Users/nsohmers/binaries/ardupilot/Tools/autotest:$PATH
-source /Users/nsohmers/binaries/ardupilot/Tools/completion/completion.zsh
-export PATH=/opt/homebrew/opt/ccache/libexec:$PATH
 
-# ARM GNU Toolchain for STM32 development
-export TOOLCHAIN_BIN="/Applications/ArmGNUToolchain/15.3.rel2/arm-none-eabi/bin"
-export PATH="$TOOLCHAIN_BIN:$PATH"
+if [[ "$OSTYPE" == darwin* ]]; then
+  export PYENV_ROOT=$HOME/.pyenv
+  export PATH=$PYENV_ROOT/bin:$PATH
+  eval "$(pyenv init --path)"
+  eval "$(pyenv init -)"
+  export PATH=/opt/gcc-arm-none-eabi-10-2020-q4-major/bin:$PATH
+  export PATH=/Users/nsohmers/binaries/ardupilot/Tools/autotest:$PATH
+  source /Users/nsohmers/binaries/ardupilot/Tools/completion/completion.zsh
+  export PATH=/opt/homebrew/opt/ccache/libexec:$PATH
 
-export PATH="/Users/nsohmers/.pixi/bin:$PATH"
+  # ARM GNU Toolchain for STM32 development
+  export TOOLCHAIN_BIN="/Applications/ArmGNUToolchain/15.3.rel2/arm-none-eabi/bin"
+  export PATH="$TOOLCHAIN_BIN:$PATH"
 
-export STM32_PRG_PATH=/Applications/STMicroelectronics/STM32Cube/STM32CubeProgrammer/STM32CubeProgrammer.app/Contents/Resources/bin
+  export PATH="/Users/nsohmers/.pixi/bin:$PATH"
 
-export STM32CubeMX_PATH=/Applications/STMicroelectronics/STM32CubeMX.app/Contents/Resources
+  export STM32_PRG_PATH=/Applications/STMicroelectronics/STM32Cube/STM32CubeProgrammer/STM32CubeProgrammer.app/Contents/Resources/bin
+
+  export STM32CubeMX_PATH=/Applications/STMicroelectronics/STM32CubeMX.app/Contents/Resources
+fi
+
+# Machine-specific settings (CUDA etc.) live here, untracked.
+[[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
