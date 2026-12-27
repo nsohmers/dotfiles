@@ -126,3 +126,13 @@ export PATH=/opt/gcc-arm-none-eabi-10-2020-q4-major/bin:$PATH
 export PATH=/Users/nsohmers/binaries/ardupilot/Tools/autotest:$PATH
 source /Users/nsohmers/binaries/ardupilot/Tools/completion/completion.zsh
 export PATH=/opt/homebrew/opt/ccache/libexec:$PATH
+
+# ARM GNU Toolchain for STM32 development
+export TOOLCHAIN_BIN="/Applications/ArmGNUToolchain/15.3.rel2/arm-none-eabi/bin"
+export PATH="$TOOLCHAIN_BIN:$PATH"
+
+export PATH="/Users/nsohmers/.pixi/bin:$PATH"
+
+export STM32_PRG_PATH=/Applications/STMicroelectronics/STM32Cube/STM32CubeProgrammer/STM32CubeProgrammer.app/Contents/Resources/bin
+
+export STM32CubeMX_PATH=/Applications/STMicroelectronics/STM32CubeMX.app/Contents/Resources
